@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te quiero mucho ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-image: url('soopy y hellokitty.png'); /* Fondo con Snoopy y Hello Kitty incluido */
+        background-size: cover;
+        background-position: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        color: #fff;
+    }
+
+    h1 {
+        position: absolute;
+        top: 50px;
+        width: 100%;
+        text-align: center;
+        font-size: 3em;
+        color: #ff69b4;
+        text-shadow: 2px 2px 5px #000;
+    }
+
+    #heart-button {
+        position: absolute;
+        top: 150px; /* ajustado para que quede debajo del texto */
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 20px;
+        font-size: 1.2em;
+        background-color: #ff69b4;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        color: red;
+        animation: floatUp 2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Te quiero mucho ❤️</h1>
+    <button id="heart-button">💖 Más corazones</button>
+</div>
+
+<script>
+    const button = document.getElementById('heart-button');
+
+    button.addEventListener('click', () => {
+        for (let i = 0; i < 5; i++) { // 5 corazones por click
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.textContent = '❤️';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+    });
+</script>
+</body>
+</html>
+
